@@ -1,35 +1,51 @@
-# soxamz portfolio
+# Nextfolio
 
-[Sohom Mondal’s portfolio](https://soxamz.me) is built with Next.js, TypeScript, Tailwind CSS, and Motion. The source is available as a starting point for your own portfolio, with featured projects, a GitHub repository list, an MDX blog, and an optional freelance inquiry page.
+A modern developer portfolio template built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, and Motion. Start with a complete portfolio featuring editable experience and project sections, GitHub repository highlights, an MDX blog, an optional freelance inquiry form, and built-in SEO metadata, sitemap, robots rules, and RSS, Atom, and JSON feeds.
 
-## Getting started
+Nextfolio is based on [Sohom Mondal’s portfolio](https://soxamz.me). The included name, writing, links, projects, images, and work history are his personal content. Replace them with your own before publishing a personal site.
 
-On GitHub, choose **Use this template → Create a new repository** and clone your copy. You can also fork or download the source.
+## Features
 
-Use Node.js 22 or newer and pnpm 12.15.0. If you need pnpm, install it with `npm install --global pnpm@12.15.0`.
+- Responsive portfolio pages for work, projects, and blog posts
+- Project highlights configured in one file, with optional images
+- Public GitHub repository cards, with an optional account setting
+- MDX articles with syntax highlighting and KaTeX math support
+- Optional freelance application form that opens a prefilled email draft
+- Social links, custom Open Graph images, and light and dark themes
+- Page titles and descriptions, canonical URLs, structured data, sitemap, and robots.txt
+- RSS, Atom, and JSON feeds generated from blog posts
+- Self-hosted Inter and Space Grotesk fonts
+
+## Get started
+
+Requirements are Node.js 22 or later and pnpm 12.23.0.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The portfolio runs locally without API keys or a database.
+Visit [http://localhost:3000](http://localhost:3000).
 
 ## Make it yours
 
-1. Edit [`app/lib/config.ts`](app/lib/config.ts) with your name, bio, social links, contact email, hero copy, experience, and featured projects. Edit the open-source and tech stack sections in [`app/page.tsx`](app/page.tsx). Set `SITE_URL` in your environment or edit the fallback in the config. Use an absolute URL such as `https://your-domain.example`.
-2. Set `hero.image` to your profile image and add an `image` to any featured project you want to illustrate. For local images, add them to [`public/`](public/) and use paths like `/profile.webp`. For remote images, allow their URL patterns in [`next.config.ts`](next.config.ts). Replace the social preview and favicon in `public/`, and update their paths in the site config and [root layout](app/layout.tsx) as needed. Adjust colors in [`app/globals.css`](app/globals.css).
-3. Replace the posts in [`content/`](content/) with your own `.mdx` files. Start with `title`, `publishedAt` (YYYY-MM-DD), `summary`, and `tags` in the frontmatter. Each filename becomes the post URL. The sitemap and RSS, Atom, and JSON feeds update from this directory. Add only trusted MDX files since MDX can contain executable JSX.
-4. Set `PORTFOLIO_GITHUB_USERNAME` to your public GitHub handle or edit its fallback in the config. Leave the environment variable blank to hide the imported repositories.
-5. Customize the optional [freelance page](app/freelance/page.tsx) and [form](app/freelance/freelance-application-form.tsx), or set `features.freelance` to `false`. The form opens a draft in the visitor’s email app using the configured `mailto:` address. Set an unused social link or email address to an empty string to hide its links.
+1. Edit [`app/lib/config.ts`](app/lib/config.ts) to update the site title, your name, biography, social links, contact details, hero, work experience, and featured projects.
+2. Edit the homepage sections in [`app/page.tsx`](app/page.tsx), and update the page descriptions in [`app/projects/page.tsx`](app/projects/page.tsx) and [`app/blogs/page.tsx`](app/blogs/page.tsx).
+3. Add your images to [`public/`](public/) and set the relevant paths in `app/lib/config.ts`. Remote images need an allowed pattern in [`next.config.ts`](next.config.ts). Replace the social preview and favicon with your own.
+4. Replace the sample posts in [`content/`](content/) with your own trusted `.mdx` files. Add `title`, `publishedAt` in `YYYY-MM-DD` format, `summary`, and `tags` to each post’s frontmatter. The filename determines the post URL. The sitemap and feeds update automatically.
+5. Set `PORTFOLIO_GITHUB_USERNAME` to your public GitHub username. Leave it empty to disable imported repository cards.
+6. Set `SITE_URL` to your full production origin, for example `https://your-domain.example`. This supplies your canonical URLs, sitemap, feed, and social metadata.
+7. Customize [the freelance page](app/freelance/page.tsx) and [its form](app/freelance/freelance-application-form.tsx), or set `features.freelance` to `false` in `app/lib/config.ts`. The form opens an email draft using the configured contact address.
 
-Copy [`.env.example`](.env.example) to `.env.local` if you want local environment overrides. Restart the development server after editing it.
+Copy [`.env.example`](.env.example) to `.env.local` to set local environment variables. No API keys or database are required for local development.
 
 ## Deploy
 
-Import your repository into Vercel as a Next.js project, or deploy on a host that supports a Next.js Node.js server. Set `SITE_URL` to your production origin before building so metadata, feeds, and the sitemap point to your domain.
+Import the repository into Vercel or deploy it to a host that supports a Next.js Node.js server. Set `SITE_URL` to your production domain and configure your public GitHub username in the deployment environment.
 
-The live portfolio uses Vercel Web Analytics and Speed Insights. For your own site, enable them in your Vercel dashboard or turn off the corresponding flags in [the site config](app/lib/config.ts).
+The template includes Vercel Web Analytics and Speed Insights. Enable the corresponding integrations in your Vercel project or set `features.vercelAnalytics` and `features.vercelSpeedInsights` to `false`.
+
+## Checks
 
 ```sh
 pnpm typecheck
@@ -37,14 +53,26 @@ pnpm build
 pnpm start
 ```
 
+## Repository description
+
+Use this short description in the GitHub repository’s **About** section:
+
+> A Next.js portfolio template with project showcases, an MDX blog, GitHub projects, and built-in SEO.
+
+## Suggested GitHub topics
+
+Add these repository topics under **About → Topics**:
+
+`nextjs` `portfolio` `portfolio-template` `react` `typescript` `tailwindcss` `mdx` `developer-portfolio` `vercel` `open-source`
+
 ## Contributing
 
-Open an issue for a bug or an improvement. Include the affected route and reproduction steps for bugs. For a pull request, describe the change and run `pnpm typecheck` and `pnpm build` locally.
+Open an issue with the affected route and reproduction steps to report a bug. Pull requests should explain the change and pass `pnpm typecheck` and `pnpm build`.
 
 ## License and credits
 
-The portfolio source code is available under the [MIT License](LICENSE). Replace Sohom Mondal’s personal copy, articles, photos, and project artwork with your own when creating a portfolio. Those materials and third-party brand marks are outside the code license.
+The original portfolio code is available under the [MIT License](LICENSE), subject to the applicable licenses listed below. Your reuse of the author’s name, personal writing, project artwork, photographs, and other third-party content is not covered by the code license.
 
-- This site builds on [Nextfolio](https://github.com/web3-antivirus/Nextfolio), with components from [shadcn/ui](https://github.com/shadcn-ui/ui).
-- The bundled cursor, slot, and context helpers come from an [MIT-licensed Animate UI revision](https://github.com/imskyleen/animate-ui/tree/38b917762e3b6059c06a7af703071ba11a89091e).
-- [Inter](app/fonts/inter-OFL.txt) and [Space Grotesk](app/fonts/space-grotesk-OFL.txt) are bundled under the SIL Open Font License 1.1.
+- This project is based on [Nextfolio](https://github.com/web3-antivirus/Nextfolio) and includes components from [shadcn/ui](https://github.com/shadcn-ui/ui).
+- The cursor, slot, and context helpers are from an [MIT-licensed Animate UI revision](https://github.com/imskyleen/animate-ui/tree/38b917762e3b6059c06a7af703071ba11a89091e).
+- The bundled fonts are licensed under the SIL Open Font License 1.1. See [Inter](app/fonts/inter-OFL.txt) and [Space Grotesk](app/fonts/space-grotesk-OFL.txt).
