@@ -1,0 +1,8 @@
+allowBuilds:
+  sharp: true
+ignoredBuiltDependencies:
+  - '@tailwindcss/oxide'
+  - '@vercel/speed-insights'
+  - sharp
+minimumReleaseAgeExclude:
+  - lucide-react@1.82.0

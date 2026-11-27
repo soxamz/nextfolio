@@ -1,0 +1,304 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+:root {
+  --sh-class: #4c97f8;
+  --sh-identifier: white;
+  --sh-sign: #8996a3;
+  --sh-string: #0fa295;
+  --sh-keyword: #f47067;
+  --sh-comment: #a19595;
+  --sh-jsxliterals: #6266d1;
+  --sh-property: #e25a1c;
+  --sh-entity: #e25a1c;
+  --radius: 0px;
+  --background: #050505;
+  --foreground: #e5e2e1;
+  --card: #201f1f;
+  --card-foreground: #e5e2e1;
+  --popover: #201f1f;
+  --popover-foreground: #e5e2e1;
+  --primary: #baf600;
+  --primary-foreground: #151f00;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #e5e2e1;
+  --muted: #1c1b1b;
+  --muted-foreground: #a1a09e;
+  --accent: #baf600;
+  --accent-foreground: #151f00;
+  --destructive: #ff5449;
+  --border: #434933;
+  --input: #2a2a2a;
+  --ring: #baf600;
+  --chart-1: #baf600;
+  --chart-2: #a3d800;
+  --chart-3: #587700;
+  --chart-4: #afd35d;
+  --chart-5: #cbf076;
+  --sidebar: #0e0e0e;
+  --sidebar-foreground: #e5e2e1;
+  --sidebar-primary: #baf600;
+  --sidebar-primary-foreground: #151f00;
+  --sidebar-accent: #1c1b1b;
+  --sidebar-accent-foreground: #e5e2e1;
+  --sidebar-border: #434933;
+  --sidebar-ring: #baf600;
+
+  /* Terminal theme colors */
+  --acid: #baf600;
+  --surface: #131313;
+  --surface-low: #1c1b1b;
+  --surface-container: #201f1f;
+  --surface-high: #2a2a2a;
+  --surface-highest: #353534;
+  --surface-lowest: #0e0e0e;
+  --on-surface: #e5e2e1;
+  --on-surface-variant: #c3caac;
+  --outline-variant: #434933;
+}
+
+html {
+  min-width: 360px;
+  color-scheme: dark;
+}
+
+.prose {
+  @apply text-on-surface;
+}
+
+.prose .anchor {
+  @apply absolute invisible no-underline;
+  margin-left: -1em;
+  padding-right: 0.5em;
+  width: 80%;
+  max-width: 700px;
+  cursor: pointer;
+}
+
+.anchor:hover {
+  @apply visible;
+}
+
+.prose a {
+  @apply transition-all decoration-outline-variant underline-offset-2 decoration-[0.1em] font-normal text-primary;
+}
+
+.prose a:hover {
+  @apply decoration-primary;
+}
+
+.prose .anchor:after {
+  @apply text-outline-variant;
+  content: "#";
+}
+
+.prose *:hover > .anchor {
+  @apply visible;
+}
+
+.prose pre {
+  @apply bg-surface rounded-none overflow-x-auto;
+}
+
+.prose code {
+  @apply px-1 py-0.5 rounded-none;
+}
+
+.prose pre code {
+  @apply p-0;
+  border: initial;
+  line-height: 1.5;
+}
+
+.prose code span {
+  @apply font-medium;
+}
+
+.prose img {
+  /* Don't apply styles to next/image */
+  @apply m-0;
+}
+
+.prose h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-medium text-on-surface;
+}
+
+.prose strong {
+  @apply font-medium text-on-surface;
+}
+
+.prose > :first-child {
+  /* Override removing top margin, causing layout shift */
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+
+.prose-quoteless blockquote p:first-of-type::before,
+.prose-quoteless blockquote p:first-of-type::after {
+  content: none;
+}
+
+pre::-webkit-scrollbar {
+  display: none;
+}
+
+pre {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Remove Safari input shadow on mobile */
+input[type="text"],
+input[type="email"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.prose a {
+  text-decoration: inherit;
+  font-weight: 500;
+}
+
+table {
+  display: block;
+  max-width: fit-content;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.prose .callout > p {
+  margin: 0;
+}
+
+.prose .lead {
+  @apply text-xl text-on-surface-variant mb-6;
+}
+
+.prose .work-item {
+  @apply border-l-2 border-outline-variant pl-4 mb-6;
+}
+
+.prose dl dt {
+  @apply font-semibold text-on-surface mb-1;
+}
+
+.prose dl dd {
+  @apply text-on-surface-variant mb-3 ml-0;
+}
+
+.title {
+  text-wrap: balance;
+}
+
+/* Font utility for terminal theme */
+.font-mono-tight {
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Terminal design system colors */
+  --color-acid: var(--acid);
+  --color-acid-dim: #a3d800;
+  --color-surface: var(--surface);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline-variant: var(--outline-variant);
+
+  /* Font families */
+  --font-headline: var(--font-space-grotesk);
+  @keyframes snake {
+  0%, 100% {
+    clip-path: inset(0 0 95% 0);
+    }
+  25% {
+    clip-path: inset(0 95% 0 0);
+    }
+  50% {
+    clip-path: inset(95% 0 0 0);
+    }
+  75% {
+    clip-path: inset(0 0 0 95%);
+    }
+  }
+  @keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+    }
+  100% {
+    transform: translateX(100%);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@utility animate-snake {
+    animation: snake 2s linear infinite;
+}
+
+@utility animate-shimmer {
+    animation: shimmer 2s infinite;
+}
